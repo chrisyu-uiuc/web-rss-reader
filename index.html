@@ -3,59 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow - Simple Task Manager</title>
+    <title>RSS Reader - Simple & Clean</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>📋 TaskFlow</h1>
-            <p class="subtitle">Manage your tasks efficiently</p>
+            <h1>📰 RSS Reader</h1>
+            <p class="subtitle">Stay updated with your favorite feeds</p>
         </header>
 
-        <div class="stats-container">
-            <div class="stat-card">
-                <div class="stat-value" id="totalTasks">0</div>
-                <div class="stat-label">Total Tasks</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value" id="completedTasks">0</div>
-                <div class="stat-label">Completed</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value" id="pendingTasks">0</div>
-                <div class="stat-label">Pending</div>
-            </div>
-        </div>
-
-        <div class="add-task-container">
+        <div class="add-feed-container">
             <input 
-                type="text" 
-                id="taskInput" 
-                placeholder="What needs to be done?" 
-                maxlength="200"
+                type="url" 
+                id="feedInput" 
+                placeholder="Enter RSS feed URL (e.g., https://news.ycombinator.com/rss)" 
             >
-            <select id="prioritySelect">
-                <option value="low">Low Priority</option>
-                <option value="medium" selected>Medium Priority</option>
-                <option value="high">High Priority</option>
-            </select>
-            <button id="addTaskBtn" class="btn btn-primary">
-                <span>➕</span> Add Task
+            <button id="addFeedBtn" class="btn btn-primary">
+                <span>➕</span> Add Feed
             </button>
         </div>
 
-        <div class="filter-container">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="pending">Pending</button>
-            <button class="filter-btn" data-filter="completed">Completed</button>
-            <button class="filter-btn" data-filter="high">High Priority</button>
-        </div>
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3>Your Feeds</h3>
+                <ul id="feedsList" class="feeds-list">
+                    <li class="feed-item active" data-feed="all">
+                        <span class="feed-icon">📑</span>
+                        <span class="feed-name">All Items</span>
+                        <span class="feed-count" id="allCount">0</span>
+                    </li>
+                </ul>
+                <button id="refreshBtn" class="btn btn-secondary">
+                    <span>🔄</span> Refresh All
+                </button>
+            </aside>
 
-        <div id="tasksList" class="tasks-list">
-            <div class="empty-state">
-                <div class="empty-icon">📝</div>
-                <p>No tasks yet. Add your first task above!</p>
+            <main class="content">
+                <div class="content-header">
+                    <h2 id="currentFeedTitle">All Items</h2>
+                    <span id="itemCount">0 items</span>
+                </div>
+                <div id="articlesList" class="articles-list">
+                    <div class="empty-state">
+                        <div class="empty-icon">📡</div>
+                        <p>No feeds added yet. Add your first RSS feed above!</p>
+                        <p class="hint">Try: https://news.ycombinator.com/rss</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Article Modal -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-meta">
+                <span id="modalSource"></span>
+                <span id="modalDate"></span>
+            </div>
+            <div id="modalBody" class="modal-body"></div>
+            <div class="modal-footer">
+                <a id="modalLink" href="#" target="_blank" class="btn btn-primary">
+                    Read Full Article →
+                </a>
             </div>
         </div>
     </div>
