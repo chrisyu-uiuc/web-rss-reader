@@ -1,99 +1,69 @@
-# TaskFlow - Simple Task Manager MVP
+# RSS Reader MVP
 
-A lightweight, fully-functional task management application built with vanilla HTML, CSS, and JavaScript.
+A simple, clean RSS reader built with vanilla HTML, CSS, and JavaScript. No frameworks, no build process - just open and use!
 
 ## Features
 
-✅ **Core Functionality**
-- Add, complete, and delete tasks
-- Priority levels (Low, Medium, High)
-- Real-time task statistics
-- Filter tasks by status and priority
+📡 **Core Functionality**
+- Add and manage RSS feeds
+- View articles from all feeds in one place
+- Filter articles by feed source
+- Click articles to read more
+- Automatic refresh of all feeds
 
-✅ **User Experience**
-- Clean, modern UI with gradient design
-- Responsive layout (mobile-friendly)
-- Smooth animations and transitions
-- Persistent storage using localStorage
+💾 **Data Persistence**
+- Feeds are saved to localStorage
+- Articles persist between sessions
 
-✅ **Technical Highlights**
-- No dependencies - pure vanilla JavaScript
-- Object-oriented design with ES6+ features
-- Efficient DOM manipulation
-- XSS protection with HTML escaping
+🎨 **User Experience**
+- Clean, modern interface
+- Responsive design (works on mobile)
+- Modal view for reading articles
+- Keyboard support (ESC to close modal)
 
 ## Getting Started
 
-### Option 1: Open Locally
-Simply open `index.html` in your web browser. No server required!
+1. Open `index.html` in your web browser
+2. Enter an RSS feed URL in the input field
+3. Click "Add Feed" to subscribe
+4. Click on any article to read more
 
-### Option 2: Local Server
-If you prefer to use a local server:
+## Sample RSS Feeds to Try
 
-```bash
-# Using Python 3
-python -m http.server 8000
+- **Hacker News**: `https://news.ycombinator.com/rss`
+- **Reddit** (replace "python" with any subreddit): `https://www.reddit.com/r/python/.rss`
+- **NYT Technology**: `https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml`
+- **BBC News**: `http://feeds.bbci.co.uk/news/rss.xml`
 
-# Using Node.js (if you have http-server installed)
-npx http-server -p 8000
+## Notes
 
-# Using PHP
-php -S localhost:8000
-```
+⚠️ **CORS Limitations**: Due to browser security restrictions, some RSS feeds may not load directly. The app uses a CORS proxy (`allorigins.win`) to bypass this for most feeds. If a feed fails to load, it may not be accessible through the proxy.
 
-Then visit `http://localhost:8000` in your browser.
-
-## How to Use
-
-1. **Add a Task**: Type your task in the input field, select a priority, and click "Add Task" or press Enter
-2. **Complete a Task**: Click the checkbox next to any task
-3. **Delete a Task**: Click the trash icon to remove a task
-4. **Filter Tasks**: Use the filter buttons to view specific task categories
-5. **Track Progress**: View real-time statistics at the top of the page
-
-## Browser Compatibility
-
-Works on all modern browsers:
-- Chrome/Edge (latest)
-- Firefox (latest)
-- Safari (latest)
-- Mobile browsers
-
-## Storage
-
-All tasks are stored locally in your browser using localStorage. This means:
-- ✅ Your data persists between sessions
-- ✅ No server or database needed
-- ⚠️ Data is tied to your browser (clearing browser data will delete tasks)
-
-## Project Structure
+## File Structure
 
 ```
 .
-├── index.html          # Main HTML structure
-├── styles.css          # All styling and responsive design
-├── app.js             # JavaScript logic and functionality
-└── README.md          # This file
+├── index.html    # Main HTML structure
+├── styles.css    # Styling
+├── app.js        # Application logic
+└── README.md     # This file
 ```
 
-## Customization
+## Browser Compatibility
 
-Feel free to customize:
-- **Colors**: Edit CSS variables in `styles.css` under `:root`
-- **Features**: Extend the `TaskManager` class in `app.js`
-- **Layout**: Modify the HTML structure in `index.html`
+Works in all modern browsers:
+- Chrome/Edge
+- Firefox
+- Safari
+- Mobile browsers
 
 ## Future Enhancements
 
 Potential features to add:
-- Task editing
-- Due dates and reminders
-- Categories/tags
+- Mark articles as read/unread
+- Bookmark favorite articles
 - Search functionality
-- Export/import tasks
-- Dark mode toggle
-- Task sorting options
-
-## License
-
-This is an MVP project - feel free to use and modify as needed!
+- Import/export feed list (OPML)
+- Dark mode
+- Feed categories/folders
+- Auto-refresh on interval
