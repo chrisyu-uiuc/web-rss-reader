@@ -1,6 +1,6 @@
-# RSS Reader MVP
+# RSS Reader
 
-A simple, clean RSS reader built with vanilla HTML, CSS, and JavaScript. No frameworks, no build process - just open and use!
+A feature-rich RSS reader built with vanilla HTML, CSS, and JavaScript. No frameworks, no build process - just open and use!
 
 ## Features
 
@@ -9,17 +9,35 @@ A simple, clean RSS reader built with vanilla HTML, CSS, and JavaScript. No fram
 - View articles from all feeds in one place
 - Filter articles by feed source
 - Click articles to read more
-- Automatic refresh of all feeds
+- Manual and automatic refresh of all feeds
 
-💾 **Data Persistence**
-- Feeds are saved to localStorage
-- Articles persist between sessions
+🔍 **Search & Filter**
+- Real-time search across all articles
+- Filter by read/unread status
+- Mark articles as read/unread
+
+⚙️ **CORS Configuration**
+- Toggle CORS proxy on/off to bypass browser restrictions
+- Custom CORS proxy URL support
+- Direct fetch mode for compatible feeds
 
 🎨 **User Experience**
+- Dark mode toggle
 - Clean, modern interface
 - Responsive design (works on mobile)
 - Modal view for reading articles
 - Keyboard support (ESC to close modal)
+- Toast notifications for actions
+
+💾 **Data Management**
+- Feeds and articles saved to localStorage
+- Read/unread state persistence
+- Import/Export feeds as OPML
+- Clear read history
+
+⚡ **Auto Refresh**
+- Configurable auto-refresh intervals (5/15/30/60 minutes)
+- Background refresh without interrupting reading
 
 ## Getting Started
 
@@ -27,6 +45,7 @@ A simple, clean RSS reader built with vanilla HTML, CSS, and JavaScript. No fram
 2. Enter an RSS feed URL in the input field
 3. Click "Add Feed" to subscribe
 4. Click on any article to read more
+5. Open settings (⚙️) to configure CORS, dark mode, and auto-refresh
 
 ## Sample RSS Feeds to Try
 
@@ -35,16 +54,22 @@ A simple, clean RSS reader built with vanilla HTML, CSS, and JavaScript. No fram
 - **NYT Technology**: `https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml`
 - **BBC News**: `http://feeds.bbci.co.uk/news/rss.xml`
 
-## Notes
+## CORS Configuration
 
-⚠️ **CORS Limitations**: Due to browser security restrictions, some RSS feeds may not load directly. The app uses a CORS proxy (`allorigins.win`) to bypass this for most feeds. If a feed fails to load, it may not be accessible through the proxy.
+⚠️ **Browser Security**: Due to CORS restrictions, some RSS feeds may not load directly.
+
+**Options:**
+1. **Use CORS Proxy** (default): Routes requests through a proxy service for maximum compatibility
+2. **Direct Fetch**: Attempts to fetch feeds directly - may fail for many feeds but works for CORS-enabled sources
+
+To change CORS settings, click the ⚙️ settings button and toggle "Use CORS Proxy".
 
 ## File Structure
 
 ```
 .
 ├── index.html    # Main HTML structure
-├── styles.css    # Styling
+├── styles.css    # Styling with dark mode support
 ├── app.js        # Application logic
 └── README.md     # This file
 ```
@@ -57,13 +82,14 @@ Works in all modern browsers:
 - Safari
 - Mobile browsers
 
+## Keyboard Shortcuts
+
+- `ESC` - Close modals
+
 ## Future Enhancements
 
 Potential features to add:
-- Mark articles as read/unread
 - Bookmark favorite articles
-- Search functionality
-- Import/export feed list (OPML)
-- Dark mode
 - Feed categories/folders
-- Auto-refresh on interval
+- Article sharing
+- Full-text article extraction
