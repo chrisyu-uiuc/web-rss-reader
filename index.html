@@ -11,6 +11,7 @@
         <header>
             <h1>📰 RSS Reader</h1>
             <p class="subtitle">Stay updated with your favorite feeds</p>
+            <button id="settingsBtn" class="btn btn-icon" title="Settings">⚙️</button>
         </header>
 
         <div class="add-feed-container">
@@ -22,6 +23,20 @@
             <button id="addFeedBtn" class="btn btn-primary">
                 <span>➕</span> Add Feed
             </button>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="🔍 Search articles..." 
+                >
+            </div>
+            <div class="filter-buttons">
+                <button id="showAllBtn" class="btn btn-filter active">All</button>
+                <button id="showUnreadBtn" class="btn btn-filter">Unread</button>
+            </div>
         </div>
 
         <div class="main-content">
@@ -37,6 +52,7 @@
                 <button id="refreshBtn" class="btn btn-secondary">
                     <span>🔄</span> Refresh All
                 </button>
+                <div id="lastRefresh" class="last-refresh"></div>
             </aside>
 
             <main class="content">
@@ -68,9 +84,70 @@
             </div>
             <div id="modalBody" class="modal-body"></div>
             <div class="modal-footer">
+                <button id="markReadBtn" class="btn btn-secondary">Mark as Read</button>
                 <a id="modalLink" href="#" target="_blank" class="btn btn-primary">
                     Read Full Article →
                 </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content settings-modal">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button class="modal-close" data-modal="settingsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <h3>Appearance</h3>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-text">Dark Mode</span>
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <h3>CORS Settings</h3>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="corsProxyToggle" checked>
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-text">Use CORS Proxy</span>
+                    </label>
+                    <p class="setting-hint">
+                        Disable to fetch feeds directly (may fail due to browser CORS restrictions).
+                        Enable to use a proxy service for better compatibility.
+                    </p>
+                    <div id="corsProxyContainer">
+                        <label class="input-label">CORS Proxy URL:</label>
+                        <input type="text" id="corsProxyUrl" class="setting-input" value="https://api.allorigins.win/raw?url=">
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <h3>Auto Refresh</h3>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="autoRefreshToggle">
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-text">Enable Auto Refresh</span>
+                    </label>
+                    <div id="refreshIntervalContainer" class="hidden">
+                        <label class="input-label">Refresh Interval:</label>
+                        <select id="refreshInterval" class="setting-select">
+                            <option value="5">Every 5 minutes</option>
+                            <option value="15" selected>Every 15 minutes</option>
+                            <option value="30">Every 30 minutes</option>
+                            <option value="60">Every hour</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <h3>Data</h3>
+                    <button id="exportBtn" class="btn btn-secondary">Export Feeds (OPML)</button>
+                    <button id="importBtn" class="btn btn-secondary">Import Feeds (OPML)</button>
+                    <input type="file" id="importFile" accept=".xml,.opml" class="hidden">
+                    <button id="clearReadBtn" class="btn btn-danger">Clear Read History</button>
+                </div>
             </div>
         </div>
     </div>
