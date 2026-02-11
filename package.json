@@ -1,0 +1,19 @@
+{
+  "name": "rss-reader",
+  "version": "1.0.0",
+  "description": "A feature-rich RSS reader built with vanilla HTML, CSS, and JavaScript",
+  "scripts": {
+    "start": "http-server -p 8080 --cors -c-1",
+    "dev": "http-server -p 8080 --cors -c-1 -o"
+  },
+  "keywords": [
+    "rss",
+    "reader",
+    "vanilla-js"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

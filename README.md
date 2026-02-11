@@ -41,11 +41,44 @@ A feature-rich RSS reader built with vanilla HTML, CSS, and JavaScript. No frame
 
 ## Getting Started
 
+### Option 1: Using http-server (Recommended for CORS support)
+
+**Quick Start:**
+```bash
+./start.sh
+```
+
+**Or using npm:**
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Start the server:
+   ```bash
+   npm start
+   ```
+   Or use `npm run dev` to automatically open in your browser.
+
+3. The app will be available at `http://localhost:8080`
+
+**Or manually with npx:**
+```bash
+npx http-server --cors
+```
+
+### Option 2: Direct file access
+
 1. Open `index.html` in your web browser
-2. Enter an RSS feed URL in the input field
-3. Click "Add Feed" to subscribe
-4. Click on any article to read more
-5. Open settings (⚙️) to configure CORS, dark mode, and auto-refresh
+2. **Important**: You'll need to enable the CORS proxy in settings (⚙️) for feeds to work
+
+### Using the App
+
+1. Enter an RSS feed URL in the input field
+2. Click "Add Feed" to subscribe
+3. Click on any article to read more
+4. Open settings (⚙️) to configure CORS, dark mode, and auto-refresh
 
 ## Sample RSS Feeds to Try
 
@@ -56,11 +89,23 @@ A feature-rich RSS reader built with vanilla HTML, CSS, and JavaScript. No frame
 
 ## CORS Configuration
 
-⚠️ **Browser Security**: Due to CORS restrictions, some RSS feeds may not load directly.
+⚠️ **Browser Security**: Due to CORS restrictions, RSS feeds cannot be fetched directly from external domains.
 
-**Options:**
-1. **Use CORS Proxy** (default): Routes requests through a proxy service for maximum compatibility
-2. **Direct Fetch**: Attempts to fetch feeds directly - may fail for many feeds but works for CORS-enabled sources
+**Solutions:**
+
+1. **Run with http-server and --cors flag** (Recommended):
+   - Use `npm start` to run the app with CORS headers enabled
+   - This allows the app to make requests without needing a proxy
+   - Works with most RSS feeds
+
+2. **Use CORS Proxy** (Default fallback):
+   - Routes requests through a proxy service (api.allorigins.win)
+   - Works when CORS headers aren't available
+   - Enable in settings (⚙️) if direct fetching fails
+
+3. **Direct Fetch**:
+   - Only works for CORS-enabled RSS feeds
+   - Most feeds will fail without http-server's --cors flag
 
 To change CORS settings, click the ⚙️ settings button and toggle "Use CORS Proxy".
 
@@ -68,10 +113,12 @@ To change CORS settings, click the ⚙️ settings button and toggle "Use CORS P
 
 ```
 .
-├── index.html    # Main HTML structure
-├── styles.css    # Styling with dark mode support
-├── app.js        # Application logic
-└── README.md     # This file
+├── index.html      # Main HTML structure
+├── styles.css      # Styling with dark mode support
+├── app.js          # Application logic
+├── package.json    # NPM dependencies and scripts
+├── start.sh        # Quick start script with CORS enabled
+└── README.md       # This file
 ```
 
 ## Browser Compatibility

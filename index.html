@@ -116,8 +116,9 @@
                         <span class="toggle-text">Use CORS Proxy</span>
                     </label>
                     <p class="setting-hint">
-                        Disable to fetch feeds directly (may fail due to browser CORS restrictions).
-                        Enable to use a proxy service for better compatibility.
+                        ⚠️ If running with <code>npx http-server</code>, add the <code>--cors</code> flag to enable direct fetching.<br>
+                        Example: <code>npx http-server --cors</code> or use <code>npm start</code><br>
+                        Enable proxy to route requests through a service for better compatibility.
                     </p>
                     <div id="corsProxyContainer">
                         <label class="input-label">CORS Proxy URL:</label>
